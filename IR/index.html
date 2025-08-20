@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="styles/style.css" media="all">
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <link rel="shortcut icon" href="https://ogimg.infoglobo.com.br/in/22702609-044-1b4/FT1086A/Dinheiro-_-mais-uma.jpg"
+    type="image/x-icon">
+  <title>Calcular salário líquido e bruto | Calculadora de finanças</title>
+
+</head>
+
+<body>
+  <header><img src="images/logopng.png" alt="" width="250px"></header>
+
+  <!--   <div class="container">
+ -->
+  <main>
+    <h1>Calculadora de salário final e imposto de renda</h1>
+    <p>Esta calculadora tem como objetivo auxiliar trabalhadores a estimarem o valor do salário líquido, considerando os
+      descontos legais previstos, como a contribuição ao INSS e o Imposto de Renda Retido na Fonte (IRRF).
+
+      Ao informar o valor do salário bruto, o sistema realiza os cálculos de acordo com as alíquotas vigentes,
+      proporcionando uma visão clara do montante efetivamente recebido ao final do mês.</p>
+    <h2 class="subtitle"><!-- <span class="info" id="y">--</span> -->Salário Bruto</h2>
+    <p>Calcula o salário bruto, com base em informações como o o número de horas mensais trabalhadas, o valor de cada
+      hora e quantidade de dependentes.<br>
+
+
+    <section id="results">
+
+    </section>
+    <h2 class="subtitle"><!-- <span class="info" id="y">--</span> -->Salário Liquído </h2>
+
+    <section id="table">
+      <p>Calcula o salário líquido com base em informações já informadas, o salário líquido e o valor de algumas
+        taxas.<br>
+      </p>
+      <table>
+        <legend style="
+          font-weight: bolder;
+          text-align: center;
+          border: 1px solid black;
+          vertical-align: middle;
+          padding: 	10px;
+background-color: hsl(0, 0%, 49%);          
+color: white;
+          ">TABELA DO INSS</legend>
+        <thead>
+          <tr>
+            <th>Salário de contribuição</th>
+            <th>Alíquotas </th>
+            <th> Parcelas a deduzir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Até R$ 1.518,00</td>
+            <td>7,50%</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>De R$ 1.518,01 até R$ 2..793,88</td>
+            <td>9,00%</td>
+            <td>R$ 22,77</td>
+          </tr>
+          <tr>
+            <td>De R$ 2.793,89 até R$ 4,190,83</td>
+            <td> 12,00%</td>
+            <td>R$ 106,60</td>
+          </tr>
+          <tr>
+            <td>De R$ 4,190,84 até R$ 8.157,41</td>
+            <td> 14,00%</td>
+            <td>R$ 190,42</td>
+          </tr>
+          <tr>
+            <td colspan="3">O valor máximo de desconto do INSS é de R$</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </section>
+
+    <h2 class="subtitle"><!-- <span class="info" id="y">--</span> -->Imposto de renda </h2>
+
+
+    <section id="table2">
+      <p>Calcula o valor do imposto de renda, com base nas informações fornecidas pelo usuário.</p>
+      <table>
+        <legend style="
+          font-weight: bolder;
+          text-align: center;
+          border: 1px solid black;
+          vertical-align: middle;
+          padding: 	10px;
+background-color: hsl(0, 0%, 49%);          
+color: white;
+          ">TABELA DO IRFF</legend>
+        <thead>
+          <tr>
+            <th>Base de Cálculo Mensal</th>
+            <th>Alíquota</th>
+            <th> Parcela a Deduzir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Até R$ 2.259,20</td>
+            <td>isento</td>
+            <td>R$ 0,00</td>
+          </tr>
+          <tr>
+            <td>De R$ 2.112,01 até R$ 2.826,65</td>
+            <td>7,5%</td>
+            <td>R$ 169,44</td>
+          </tr>
+          <tr>
+            <td>De R$ 2.826,66 até R$ 3.751,05</td>
+            <td>15 % </td>
+            <td>R$ 381,44</td>
+          </tr>
+          <tr>
+            <td>De R$ 3.751,06 até R$ 4.664,68 </td>
+            <td>22,7%</td>
+            <td>R$ 381,00</td>
+          </tr>
+          <tr>
+            <td>Acima de R$ 4.664,68</td>
+            <td> 22,7%</td>
+            <td>R$ 662,77
+            </td>
+          </tr>
+
+          <tr>
+            <td colspan="3">O valor máximo de desconto do INSS é de R$</td>
+          </tr>
+        </tbody>
+      </table>
+
+
+    </section>
+
+    <h2 class="subtitle"><!-- <span class="info" id="y">--</span> -->Efetuar cálculos </h2>
+    <section id="input">
+      <form id="formFuncionario">
+        <div>
+          <label>Nome:</label>
+          <input type="text" id="nome" required>
+        </div>
+        <div>
+          <label>Horas semanais: </label>
+          <input type="number" id="horas" required>
+        </div>
+        <div>
+          <label>Valor por hora: </label>
+          <input type="number" id="valorHora" step="0.01" required>
+        </div>
+        <div>
+          <label>Dependentes: </label>
+          <input type="number" id="dependentes" required>
+        </div>
+        <br>
+        <button type="submit" id="cal">Adicionar Funcionário</button>
+        <button type="button" id="limpar" onclick="limparTudo()">Limpar Tudo</button>
+      </form>
+    </section>
+
+    <section id="but">
+      <br>
+      <hr style="width: 100%;height: 1px; margin: 20px; background-color: hsl(0, 0%, 94%);
+        ">
+    </section>
+    <section id="graphic">
+      <div id="grafico" style="width: 100%; height: 500px;"></div>
+      <hr style="width: 100%;height: 1px; margin: 20px; background-color: hsl(0, 0%, 94%);
+        ">
+    </section>
+
+    <table id="tabelaFuncionarios">
+      <thead style="
+        
+        font-weight: bolder;
+          text-align: center;
+          border: 1px solid black;
+          vertical-align: middle;
+          padding: 	10px;
+background-color: hsl(0, 0%, 49%);          
+color: white;;">
+        <tr>
+          <th>Nome</th>
+          <th>Salário Bruto</th>
+          <th>INSS</th>
+          <th>IRRF</th>
+          <th>Salário Líquido</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </main>
+  <!--   </div>
+ -->
+
+
+  <footer>
+    <p>
+      Feito com &#x2764 por Erick Henrique Braga Mota e André Farinelli Gonzales
+    </p>
+  </footer>
+
+  <script src="index.js"></script>
+
+  <script>
+    google.charts.load('current', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(() => {
+      desenharGrafico();
+    });
+    const funcionarios = [];
+    document.getElementById('formFuncionario').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const horas = parseFloat(document.getElementById('horas').value);
+      const valorHora = parseFloat(document.getElementById('valorHora').value);
+      const dependentes = parseInt(document.getElementById('dependentes').value);
+      const salarioBruto = horas * valorHora * 4;
+      const inss = calcularINSS(salarioBruto);
+      const irrf = calcularIRRF(salarioBruto, inss, dependentes);
+      const salarioLiquido = salarioBruto - inss - irrf;
+      const funcionario = {
+        nome,
+        salarioBruto,
+        inss,
+        irrf,
+        salarioLiquido
+      };
+      funcionarios.push(funcionario);
+      atualizarTabela();
+      desenharGrafico();
+      this.reset();
+    });
+    function calcularINSS(salario) {
+      if (salario <= 1518.00) return salario * 0.075;
+      if (salario <= 2793.88) return salario * 0.09 - 22.77;
+      if (salario <= 4190.83) return salario * 0.12 - 106.60;
+      if (salario <= 8157.41) return salario * 0.14 - 190.42;
+      return 951.63;
+    }
+    function calcularIRRF(salario, inss, dependentes) {
+      const base = salario - inss - (dependentes * 189.59);
+      if (base <= 2259.20) return 0;
+      if (base <= 2826.65) return base * 0.075 - 169.44;
+      if (base <= 3751.05) return base * 0.15 - 381.00;
+      if (base <= 4664.68) return base * 0.225 - 662.77;
+      return base * 0.275 - 896.00;
+    }
+    function atualizarTabela() {
+      const corpoTabela = document.querySelector('#tabelaFuncionarios tbody');
+      corpoTabela.innerHTML = '';
+      funcionarios.forEach(func => {
+        const linha = document.createElement('tr');
+        linha.innerHTML = `
+          <td>${func.nome}</td>
+          <td>R$ ${func.salarioBruto.toFixed(2).replace('.', ',')}</td>
+          <td>R$ ${func.inss.toFixed(2).replace('.', ',')}</td>
+          <td>R$ ${func.irrf.toFixed(2).replace('.', ',')}</td>
+          <td>R$ ${func.salarioLiquido.toFixed(2).replace('.', ',')}</td>
+        `;
+        corpoTabela.appendChild(linha);
+      });
+    }
+    function desenharGrafico() {
+      const data = new google.visualization.DataTable();
+      data.addColumn('string', 'Funcionário');
+      data.addColumn('number', 'Salário Líquido');
+      data.addColumn('number', 'INSS');
+      data.addColumn('number', 'IRRF');
+      funcionarios.forEach(func => {
+        data.addRow([
+          func.nome,
+          func.salarioLiquido,
+          func.inss,
+          func.irrf
+        ]);
+      });
+      const options = {
+        title: 'Distribuição Salarial por Funcionário',
+        hAxis: {
+          title: 'Funcionário'
+        },
+        vAxis: {
+          title: 'R$ (Reais)'
+        },
+        legend: { position: 'top' },
+        colors: ['#006600', '#2e8b57', '#228B22']
+      };
+      const chart = new google.visualization.ColumnChart(document.getElementById('grafico'));
+      chart.draw(data, options);
+    }
+    function limparTudo() {
+      funcionarios.length = 0;
+      atualizarTabela();
+      desenharGrafico();
+    }
+  </script>
+
+
+</body>
+
+</html>
